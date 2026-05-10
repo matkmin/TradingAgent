@@ -1,4 +1,5 @@
 import questionary
+import os
 from typing import List, Optional, Tuple, Dict
 
 from rich.console import Console
@@ -241,7 +242,7 @@ def select_llm_provider() -> tuple[str, str | None]:
         ("GLM", "glm", "https://open.bigmodel.cn/api/paas/v4/"),
         ("OpenRouter", "openrouter", "https://openrouter.ai/api/v1"),
         ("Azure OpenAI", "azure", None),
-        ("Ollama", "ollama", "http://localhost:11434/v1"),
+        ("Ollama", "ollama", "http://ollama:11434/v1" if os.path.exists("/.dockerenv") else "http://localhost:11434/v1"),
     ]
 
     choice = questionary.select(
