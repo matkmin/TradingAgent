@@ -154,6 +154,8 @@ class OpenAIClient(BaseLLMClient):
                 api_key = os.environ.get(api_key_env)
                 if api_key:
                     llm_kwargs["api_key"] = api_key
+                else:
+                    raise ValueError(f"Missing API key. Please set the '{api_key_env}' environment variable for provider '{self.provider}'.")
             else:
                 llm_kwargs["api_key"] = "ollama"
         elif self.base_url:

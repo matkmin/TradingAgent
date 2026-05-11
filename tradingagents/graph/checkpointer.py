@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Generator
 
 from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 
 from tradingagents.dataflows.utils import safe_ticker_component
 
@@ -36,7 +37,8 @@ def get_checkpointer(data_dir: str | Path, ticker: str) -> Generator[SqliteSaver
     db = _db_path(data_dir, ticker)
     conn = sqlite3.connect(str(db), check_same_thread=False)
     try:
-        saver = SqliteSaver(conn)
+        serde = JsonPlusSerializer(allowed_objects='messages')
+        saver = SqliteSaver(conn, serde=serde)
         saver.setup()
         yield saver
     finally:
